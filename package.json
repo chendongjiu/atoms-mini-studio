@@ -1,0 +1,18 @@
+{
+  "name": "atoms-mini-studio",
+  "version": "1.0.0",
+  "description": "Mini Atoms — Multi-Agent AI Web Application Builder with Live Preview & Cloud Persistence",
+  "main": "src/server.js",
+  "type": "commonjs",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node tests/smoke.test.js"
+  },
+  "dependencies": {
+    "pg": "^8.13.1"
+  }
+}

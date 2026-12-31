@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Atoms Mini Studio — 多智能体 AI 应用构建平台</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Top Header -->
+    <header class="top-nav">
+      <div class="nav-left">
+        <button id="sidebarToggleBtn" class="icon-btn" title="展开/收起项目列表">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <div id="brandHomeBtn" class="brand" role="button" tabindex="0">
+          <span class="brand-logo">A</span>
+          <span class="brand-name">Atoms Mini</span>
+          <span class="brand-tag">Dashboard</span>
+        </div>
+        <button id="activeProjectBadge" class="project-breadcrumb hidden" title="点击重命名项目"></button>
+      </div>
+
+      <div class="nav-right">
+        <span id="engineBadge" class="status-pill" title="当前后端数据存储引擎">存储：初始化中</span>
+        <span id="modeBadge" class="status-pill" title="当前模型运行模式">模式：检测中</span>
+        <button id="settingsBtn" class="btn-outline">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span>模型设置</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="main-body">
+      <!-- Left Sidebar -->
+      <aside id="sidebar" class="sidebar">
+        <div class="sidebar-top">
+          <button id="newProjectBtn" class="btn-primary full-width">+ 新建应用</button>
+        </div>
+        <div class="sidebar-section-label">我的工作区项目</div>
+        <div id="projectList" class="project-list"></div>
+      </aside>
+
+      <!-- Atoms-Style Dashboard Home View -->
+      <section id="homeView" class="home-view">
+        <div class="hero-box">
+          <div class="agent-roster-bar">
+            <span class="agent-chip"><i class="dot iris"></i>Iris · 产品规划</span>
+            <span class="agent-chip"><i class="dot alex"></i>Alex · 架构设计</span>
+            <span class="agent-chip"><i class="dot bob"></i>Bob · 全栈开发</span>
+            <span class="agent-chip"><i class="dot eve"></i>Eve · 质量自愈</span>
+          </div>
+
+          <h1>今天想构建什么应用？</h1>
+          <p class="hero-sub">像在 Atoms 中一样，用一句话描述想法，由多智能体团队自动完成规划、编码、预览与云端数据持久化。</p>
+
+          <!-- Category Mode Switcher (Atoms Dashboard Style) -->
+          <div class="mode-tabs" id="modeTabs">
+            <button type="button" class="mode-tab active" data-mode="app">网页与应用</button>
+            <button type="button" class="mode-tab" data-mode="dashboard">数据看板</button>
+            <button type="button" class="mode-tab" data-mode="game">互动小游戏</button>
+            <button type="button" class="mode-tab" data-mode="landing">产品官网</button>
+          </div>
+
+          <form id="homePromptForm" class="hero-composer">
+            <textarea id="homePromptInput" rows="3" placeholder="例如：帮我做一个极简收支记账本，支持收入支出录入、分类占比统计、关键词搜索和导出 CSV..."></textarea>
+            <div class="composer-footer">
+              <div class="composer-left-tools">
+                <button type="button" id="enhancePromptBtn" class="btn-outline btn-sm" title="将简短想法自动扩写为结构化需求">✨ 优化需求</button>
+                <span class="hint">免注册 · 云端持久化 · ⌘/Ctrl + Enter 发送</span>
+              </div>
+              <button type="submit" class="btn-primary">开始构建 →</button>
+            </div>
+          </form>
+
+          <!-- Recent Saved Projects -->
+          <div id="homeRecentWrap" class="dashboard-section hidden">
+            <div class="section-head">
+              <h3>我的项目</h3>
+              <span id="recentCountLabel" class="muted-small"></span>
+            </div>
+            <div id="homeRecentGrid" class="recent-grid"></div>
+          </div>
+
+          <!-- Curated Templates Gallery -->
+          <div class="dashboard-section">
+            <div class="section-head">
+              <h3>精选模板广场（一键启动）</h3>
+              <span class="muted-small">点击任意模板立即由多智能体生成并预览</span>
+            </div>
+            <div id="starterGrid" class="starter-grid">
+              <button class="starter-card" data-cat="app" data-prompt="帮我做一个极简收支记账本，支持新增收入和支出、查看净结余、按分类统计支出占比、搜索筛选以及导出 CSV">
+                <div class="starter-top"><span class="cat-badge">网页应用</span><span class="try-hint">立即构建 →</span></div>
+                <strong>极简收支记账本</strong>
+                <span>分类占比统计 · 实时结余汇总 · CSV 导出与云端落库</span>
+              </button>
+              <button class="starter-card" data-cat="app" data-prompt="帮我做一个敏捷任务看板，包含待办、进行中、已完成三列，支持拖拽流转、优先级筛选和任务标签">
+                <div class="starter-top"><span class="cat-badge">网页应用</span><span class="try-hint">立即构建 →</span></div>
+                <strong>敏捷任务看板 (Kanban)</strong>
+                <span>三列拖拽流转 · 优先级筛选 · 实时完成率进度</span>
+              </button>
+              <button class="starter-card" data-cat="app" data-prompt="帮我做一个番茄钟与专注任务清单，支持 25/5/15 分钟倒计时、任务勾选和每日累计专注统计">
+                <div class="starter-top"><span class="cat-badge">效率工具</span><span class="try-hint">立即构建 →</span></div>
+                <strong>番茄钟专注工作台</strong>
+                <span>三档专注计时 · 关联任务清单 · 专注数据持久化</span>
+              </button>
+              <button class="starter-card" data-cat="dashboard" data-prompt="帮我做一个 SaaS 销售与客户增长数据看板（Sales Command Center），包含顶部核心 KPI 卡片（MRR、活跃客户、转化率、客单价）、可录入新订单的表单、按渠道分布的可视化进度条以及最新成交明细表，数据保存在云端">
+                <div class="starter-top"><span class="cat-badge">数据看板</span><span class="try-hint">立即构建 →</span></div>
+                <strong>Sales Command Center</strong>
+                <span>MRR / 转化率 KPI · 渠道分布图表 · 实时录入订单</span>
+              </button>
+              <button class="starter-card" data-cat="game" data-prompt="帮我做一个精致霓虹风格的 2048 益智网页小游戏，支持键盘方向键和按钮操作、流畅数字合并动画、实时得分与历史最高分云端排行榜持久化">
+                <div class="starter-top"><span class="cat-badge">互动游戏</span><span class="try-hint">立即构建 →</span></div>
+                <strong>霓虹 2048 益智游戏</strong>
+                <span>键盘/触控操作 · 实时计分 · 云端最高分记录</span>
+              </button>
+              <button class="starter-card" data-cat="landing" data-prompt="帮我做一个 AI 创业产品官网落地页，包含玻璃拟态 Hero 区、核心特性三栏卡片、可切换月付/年付的定价方案，以及一个真正可用的候补名单（Waitlist）报名表单并持久化保存报名记录">
+                <div class="starter-top"><span class="cat-badge">产品官网</span><span class="try-hint">立即构建 →</span></div>
+                <strong>AI 产品官网 + Waitlist</strong>
+                <span>定价月/年切换 · 现代排版 · 真实报名数据收集</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Split Workspace View -->
+      <main id="workspaceView" class="workspace-view hidden">
+        <!-- Chat & Agent Panel -->
+        <section class="chat-pane">
+          <div id="chatMessages" class="chat-messages"></div>
+          <form id="chatForm" class="chat-composer">
+            <div class="quick-chips">
+              <button type="button" class="quick-chip" data-chip="把整体配色切换为精致的深色科技风格">深色主题</button>
+              <button type="button" class="quick-chip" data-chip="增加关键词搜索与条件筛选栏">加搜索筛选</button>
+              <button type="button" class="quick-chip" data-chip="增加一键导出 CSV 数据报表功能">导出 CSV</button>
+              <button type="button" class="quick-chip" data-chip="优化移动端小屏幕排版与触控体验">优化移动端</button>
+            </div>
+            <textarea id="chatInput" rows="2" placeholder="继续向 AI 团队提修改需求..."></textarea>
+            <div class="chat-composer-bar">
+              <span id="streamStatusText" class="muted-small">支持多轮对话持续迭代</span>
+              <button id="chatSubmitBtn" type="submit" class="btn-primary btn-sm">发送</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- Preview & Code Studio -->
+        <section class="studio-pane">
+          <div class="studio-toolbar">
+            <div class="toolbar-group">
+              <div class="tab-group">
+                <button class="studio-tab active" data-tab="preview">实时预览</button>
+                <button class="studio-tab" data-tab="code">源代码</button>
+                <button class="studio-tab" data-tab="spec">设计文档</button>
+              </div>
+              <select id="versionSelect" class="version-select" title="切换历史版本"></select>
+            </div>
+
+            <div class="toolbar-group">
+              <div id="viewportControls" class="viewport-group">
+                <button class="vp-btn active" data-vp="desktop" title="桌面视口">桌面</button>
+                <button class="vp-btn" data-vp="tablet" title="平板视口">平板</button>
+                <button class="vp-btn" data-vp="mobile" title="手机视口">手机</button>
+              </div>
+              <button id="kvInspectorBtn" class="btn-outline btn-sm" title="查看此应用已保存到云端数据库的数据">
+                云端数据 <span id="kvCountBadge" class="mini-badge">0</span>
+              </button>
+              <button id="reloadPreviewBtn" class="icon-btn" title="刷新预览">↻</button>
+              <button id="publishBtn" class="btn-publish btn-sm">发布 / 分享</button>
+            </div>
+          </div>
+
+          <!-- Preview Panel -->
+          <div id="panelPreview" class="studio-panel active">
+            <div id="dbSyncToast" class="db-sync-pill hidden">● 应用数据已同步到后端数据库</div>
+            <div id="previewStage" class="preview-stage desktop">
+              <div id="previewEmpty" class="preview-empty">
+                <p>正在等待 AI 智能体团队生成应用预览...</p>
+              </div>
+              <iframe
+                id="previewFrame"
+                class="preview-iframe hidden"
+                sandbox="allow-scripts allow-same-origin allow-forms allow-modals allow-popups allow-downloads"
+                title="AI 生成应用预览"
+              ></iframe>
+            </div>
+            <div id="runtimeErrorBar" class="runtime-error-bar hidden">
+              <div class="err-info">
+                <strong>检测到运行时错误：</strong>
+                <span id="runtimeErrorText"></span>
+              </div>
+              <div class="err-actions">
+                <button id="autoFixBtn" class="btn-danger btn-sm">一键 AI 自动修复</button>
+                <button id="dismissErrorBtn" class="icon-btn">✕</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Editable Code Panel -->
+          <div id="panelCode" class="studio-panel">
+            <div class="code-layout">
+              <div id="fileTree" class="file-tree"></div>
+              <div class="code-viewer-wrap">
+                <div class="code-viewer-head">
+                  <div class="code-head-left">
+                    <span id="activeFileName">index.html</span>
+                    <span id="codeDirtyBadge" class="dirty-badge hidden">未保存修改</span>
+                  </div>
+                  <div class="code-head-actions">
+                    <button id="saveCodeBtn" class="btn-primary btn-sm hidden">保存并更新预览</button>
+                    <button id="copyCodeBtn" class="btn-outline btn-sm">复制代码</button>
+                  </div>
+                </div>
+                <textarea id="codeEditor" class="code-editor" spellcheck="false"></textarea>
+              </div>
+            </div>
+          </div>
+
+          <!-- Spec Panel -->
+          <div id="panelSpec" class="studio-panel">
+            <div class="spec-scroll">
+              <div class="spec-card">
+                <h3>Iris · 产品需求文档 (PRD)</h3>
+                <pre id="specPrd" class="spec-text"></pre>
+              </div>
+              <div class="spec-card">
+                <h3>Alex · 前端架构与数据模型</h3>
+                <pre id="specArch" class="spec-text"></pre>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Publish & Share Modal (Atoms Cloud Style) -->
+  <div id="publishModal" class="modal-backdrop hidden">
+    <div class="modal-card modal-wide">
+      <div class="modal-head">
+        <h3>应用发布与分享</h3>
+        <button id="closePublishBtn" class="icon-btn">✕</button>
+      </div>
+      <div class="publish-status-card">
+        <span class="live-dot">●</span>
+        <div>
+          <strong id="pubAppTitle">应用已就绪</strong>
+          <div id="pubAppMeta" class="muted-small">版本 v1 · 云端数据 0 条</div>
+        </div>
+      </div>
+
+      <div class="pub-field">
+        <label>独立访问链接（直接打开运行态应用，含云端数据持久化）</label>
+        <div class="pub-input-row">
+          <input id="pubStandaloneUrl" type="text" readonly />
+          <button id="copyStandaloneBtn" class="btn-outline btn-sm">复制</button>
+          <button id="openStandaloneModalBtn" class="btn-primary btn-sm">新窗口打开 ↗</button>
+        </div>
+      </div>
+
+      <div class="pub-field">
+        <label>工作台协作 / Remix 链接（可查看源码、版本记录并继续对话迭代）</label>
+        <div class="pub-input-row">
+          <input id="pubStudioUrl" type="text" readonly />
+          <button id="copyStudioBtn" class="btn-outline btn-sm">复制</button>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button id="remixCurrentBtn" class="btn-outline btn-sm">Remix 克隆为新项目</button>
+        <button id="downloadHtmlModalBtn" class="btn-outline btn-sm">下载独立 HTML</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings Modal -->
+  <div id="settingsModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>模型与 API 设置 (BYOK)</h3>
+        <button id="closeSettingsBtn" class="icon-btn">✕</button>
+      </div>
+      <p class="modal-desc">
+        默认优先使用服务端环境变量配置的模型；若你想切换其他模型，可在此填入任意 OpenAI 兼容接口（仅保存在当前浏览器本地）。
+      </p>
+      <div class="preset-row">
+        <button type="button" class="preset-btn" data-url="https://api.deepseek.com/v1" data-model="deepseek-chat">DeepSeek</button>
+        <button type="button" class="preset-btn" data-url="https://api.openai.com/v1" data-model="gpt-4o-mini">OpenAI</button>
+        <button type="button" class="preset-btn" data-url="https://openrouter.ai/api/v1" data-model="anthropic/claude-3.5-sonnet">OpenRouter</button>
+        <button type="button" class="preset-btn" data-url="https://api.siliconflow.cn/v1" data-model="Qwen/Qwen2.5-Coder-32B-Instruct">硅基流动</button>
+      </div>
+      <form id="settingsForm" class="modal-form">
+        <label>API Base URL
+          <input id="cfgBaseUrl" type="url" placeholder="https://api.deepseek.com/v1" />
+        </label>
+        <label>模型名称 (Model)
+          <input id="cfgModel" type="text" placeholder="deepseek-chat" />
+        </label>
+        <label>API Key（留空则使用服务端默认 Key）
+          <input id="cfgApiKey" type="password" placeholder="sk-..." autocomplete="off" />
+        </label>
+        <div class="modal-actions">
+          <button type="button" id="clearSettingsBtn" class="btn-outline">恢复默认</button>
+          <button type="submit" class="btn-primary">保存配置</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Cloud KV Data Inspector Modal -->
+  <div id="kvModal" class="modal-backdrop hidden">
+    <div class="modal-card modal-wide">
+      <div class="modal-head">
+        <h3>云端应用数据检视 (AtomsDB)</h3>
+        <button id="closeKvBtn" class="icon-btn">✕</button>
+      </div>
+      <p class="modal-desc">
+        以下数据由生成的网页应用通过 <code>window.AtomsDB</code> 实时写入后端数据库，刷新页面或跨设备打开均会保留。
+      </p>
+      <pre id="kvJsonContent" class="code-pre kv-pre">{}</pre>
+      <div class="modal-actions">
+        <button id="clearKvBtn" class="btn-danger btn-sm">清空此应用数据</button>
+        <button id="refreshKvBtn" class="btn-outline btn-sm">刷新数据</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="globalToast" class="global-toast"></div>
+  <script src="/app.js"></script>
+</body>
+</html>
